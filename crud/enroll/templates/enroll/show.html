@@ -1,0 +1,40 @@
+{% extends 'enroll/base.html' %}
+
+{% block title %}
+Show
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-5 border p-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <p></p>
+        <h3 class="fw-bold mb-0 ">All Students</h3>
+        <a href="{% url 'add' %}" class="btn btn-success">+ Add Student</a>
+    </div>
+
+    {% if student %}
+    <div class="row g-4">
+        {% for student in student %}
+        <div class="col-md-4">
+            <div class="card shadow-md h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-3">{{ student.name }}</h5>
+                    <p class="card-text"><strong>Email:</strong> {{ student.email }}</p>
+                    <p class="card-text"><strong>Password:</strong> {{ student.password }}</p>
+                    <!-- Optional buttons -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{% url 'update' student.id %}" class="btn btn-warning btn-sm py-1 ">Edit</a>
+                        <a href="{% url 'delete' student.id %}" class="btn btn-danger btn-sm py-1 ">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center mt-5">
+        <h4 class="text-muted">No Records Found</h4>
+    </div>
+    {% endif %}
+</div>
+{% endblock content %}

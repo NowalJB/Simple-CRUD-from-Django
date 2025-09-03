@@ -1,0 +1,15 @@
+{% extends 'enroll/base.html' %}
+
+{% block title %}
+Welcome
+{% endblock title %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="text-center p-5 shadow rounded" style="background: #f8f9fa; max-width: 500px;">
+        <h1 class="display-4 text-success mb-3">Welcome!</h1>
+        <p class="lead mb-4">This is your Student Management System.</p>
+        <a href="{% url 'show' %}" class="btn btn-success btn-lg">Go to Student List</a>
+    </div>
+</div>
+{% endblock content %}
